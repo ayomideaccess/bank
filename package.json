@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "this is for my department",
   "main": "bank.js",
-  "type":"module",
+  "type": "module",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node src/bank.js",
@@ -21,6 +21,7 @@
   },
   "homepage": "https://github.com/ayomideaccess/bank#readme",
   "dependencies": {
+    "bcrypt": "^6.0.0",
     "dotenv": "^17.3.1",
     "express": "^5.2.1",
     "mongodb": "^7.1.0",
