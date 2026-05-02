@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "this is for my department",
   "main": "bank.js",
-  "type": "module",
+  "type": "ES Module",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node src/bank.js",
@@ -26,6 +26,7 @@
     "express": "^5.2.1",
     "mongodb": "^7.1.0",
     "mongoose": "^9.3.0",
-    "nodemon": "^3.1.14"
+    "nodemon": "^3.1.14",
+    "validator": "^13.15.35"
   }
 }

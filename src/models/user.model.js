@@ -1,5 +1,8 @@
 import mongoose, { Schema } from "mongoose";
 import bcrypt from "bcrypt";
+import validator from "validator";
+
+const { isEmail } = validator; 
 
 const userSchema = new Schema(
     {
@@ -21,15 +24,17 @@ const userSchema = new Schema(
         },
         email:{
             type: String,
-            required: true,
-            unique: true,
+            required: [true, "Email is required"],
+            unique: [true, "Email already exists"],
             lowercase: true,
-            trim: true
+            trim: true,
+            validate: [isEmail, "Please enter a valid email"]
 
         },
         password:{
             type: String,
-            required: true
+            required: [true, "Password is required"],
+            minLength: [6, "Password must be at least 6 characters long"]
         }
 
     },
@@ -38,17 +43,17 @@ const userSchema = new Schema(
         }
 )
 
-// userSchema.pre("save", async function(next){
-//     if(!this.isModified("password")){
-//         return next();
-//     }
-//     this.password = await bcrypt.hash(this.password, 10);
-//     next();
-// });
+userSchema.pre("save", async function(next){
+    if(!this.isModified("password")){
+        return next();
+    }
+    this.password = await bcrypt.hash(this.password, 10);
+    next()
+});
 
-// userSchema.methods.comparePassword = async function(password){
-//     return await bcrypt.compare(password, this.password);
-// };
+userSchema.methods.comparePassword = async function(password){
+    return await bcrypt.compare(password, this.password);
+};
 
 const User = mongoose.model("User",userSchema);
 export { 

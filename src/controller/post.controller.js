@@ -2,18 +2,18 @@ import { Post } from "../models/post.model.js";
 
 const createPost =async(req,res)=>{
     try {
-        const { courseCode, topic, question,image } = req.body;
-        if( !course || !topic){
+        const { courseCode, topic, question,imageLink } = req.body;
+        if( !courseCode || !topic){
             return res.status(400).json({
                 message:"coursecode and topic fields are required!!"
             });
         };
         
         const newPost = await Post.create({
-            courseCode:req.body.courseCode,
-            topic: req.body.topic,
-            question:req.body.question,
-            image:req.body.image
+            courseCode,
+            topic,
+            question,
+            imageLink
         });
 
     } catch (error) {

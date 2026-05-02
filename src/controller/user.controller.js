@@ -1,5 +1,4 @@
 import { User } from '../models/user.model.js';
-import bcrypt from "bcrypt";
 
 const registerUser = async(req,res)=>{
     try {
@@ -15,15 +14,14 @@ const registerUser = async(req,res)=>{
 
         const existing = await User.findOne({ email: email.toLowerCase() });
         if (existing){
-            return res.status(400).json({ message:"User already exists! "})
+            return res.status(400).json({ message:"User already exists!"})
         }
 
-        const passMas = await bcrypt.hash(password, 10);
         const user = await User.create({
             matricNo,
             username,
             email: email.toLowerCase(),
-            passMas,
+            password,
             loggedIn: false
         });
         res.status(201).json({
@@ -48,7 +46,7 @@ const loginUser = async(req,res)=>{
             message: "User not found!!"
         });
         
-        const isMatch = await user.comparePassword(password, user.passMas);
+        const isMatch = await user.comparePassword(password);
         if (!isMatch) return res.status(400).json({
             message: "Invalid credentials!!"
         });
