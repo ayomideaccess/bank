@@ -1,4 +1,5 @@
 import mongoose, { Schema } from "mongoose";
+import { User } from "./user.model.js";
 
 const postSchema = new Schema({
     courseCode:{
@@ -20,11 +21,10 @@ const postSchema = new Schema({
         type: String,
         required: false
     }
-    userId:{
-        type: mongoose.Schema.Types.ObjectId,
-        ref:"User",
-        required: true
-    }
+    // userId:{
+    //     type: mongoose.Schema.Types.ObjectId,
+    //     ref:"User"
+    // }
 },
 {
         timestamps: true

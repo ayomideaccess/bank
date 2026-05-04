@@ -61,7 +61,12 @@ const loginUser = async(req,res)=>{
     }
 }
 
+const logoutUser = async(req,res)=>{
+    res.json({message:"Logged out successfully"})
+}
+
 export {
     registerUser,
-    loginUser
+    loginUser,
+    logoutUser
 };
